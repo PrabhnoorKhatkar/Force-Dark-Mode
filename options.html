@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manage Dark Mode Sites</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      max-width: 600px;
+    }
+
+    input {
+      padding: 6px;
+      width: 300px;
+    }
+
+    button {
+      padding: 6px 10px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+
+    ul {
+      margin-top: 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <h2>Enabled Dark Mode Sites</h2>
+
+  <input id="siteInput" placeholder="example.com" />
+  <button id="addSite">Add</button>
+
+  <ul id="siteList"></ul>
+
+  <script src="options.js"></script>
+</body>
+</html>
