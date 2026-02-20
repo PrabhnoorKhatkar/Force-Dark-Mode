@@ -1,27 +1,74 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="UTF-8" />
   <title>Manage Dark Mode Sites</title>
   <style>
+    :root {
+      color-scheme: dark;
+    }
+
     body {
-      font-family: Arial;
-      padding: 20px;
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #e0e0e0;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
       max-width: 600px;
+      background-color: #1a1a1a;
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #2a2a2a;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
     }
 
     input {
-      padding: 6px;
-      width: 300px;
+      flex: 1;
+      padding: 10px;
+      background-color: #1e1e1e;
+      color: #e0e0e0;
+      border: 1px solid #333;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    input::placeholder {
+      color: #777;
     }
 
     button {
-      padding: 6px 10px;
-      margin-left: 5px;
+      padding: 10px 16px;
+      background-color: #2a2a2a;
+      color: #ffffff;
+      border: 1px solid #444;
+      border-radius: 6px;
       cursor: pointer;
+      font-size: 14px;
+      transition: background 0.15s ease;
+    }
+
+    button:hover {
+      background-color: #333;
     }
 
     ul {
-      margin-top: 20px;
+      margin-top: 25px;
       padding: 0;
       list-style: none;
     }
@@ -29,19 +76,42 @@
     li {
       display: flex;
       justify-content: space-between;
-      padding: 6px 0;
-      border-bottom: 1px solid #ddd;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #2a2a2a;
+      font-size: 14px;
+    }
+
+    .remove-btn {
+      background-color: #3a1f1f;
+      border: 1px solid #5a2a2a;
+    }
+
+    .remove-btn:hover {
+      background-color: #4a2a2a;
+    }
+
+    .empty-state {
+      color: #777;
+      margin-top: 20px;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
-  <h2>Enabled Dark Mode Sites</h2>
+  <div class="container">
+    <h2>Enabled Dark Mode Sites</h2>
 
-  <input id="siteInput" placeholder="example.com" />
-  <button id="addSite">Add</button>
+    <div class="input-row">
+      <input id="siteInput" placeholder="example.com" />
+      <button id="addSite">Add</button>
+    </div>
 
-  <ul id="siteList"></ul>
+    <ul id="siteList"></ul>
+    <div id="emptyState" class="empty-state"></div>
+  </div>
 
+  <!-- JS must be loaded externally for MV3 CSP -->
   <script src="options.js"></script>
 </body>
 </html>

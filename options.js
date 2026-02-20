@@ -1,7 +1,18 @@
 const siteInput = document.getElementById("siteInput");
 const addButton = document.getElementById("addSite");
 const siteList = document.getElementById("siteList");
+const emptyState = document.getElementById("emptyState");
 
+// Normalize domains (remove protocol, www, paths)
+function normalizeDomain(domain) {
+  domain = domain.trim().toLowerCase();
+  domain = domain.replace(/^https?:\/\//, "");
+  domain = domain.replace(/^www\./, "");
+  domain = domain.split("/")[0];
+  return domain;
+}
+
+// Load sites from storage
 function loadSites() {
   chrome.storage.sync.get(["enabledSites"], (result) => {
     const sites = result.enabledSites || [];
@@ -9,27 +20,39 @@ function loadSites() {
   });
 }
 
+// Render sites list
 function renderSites(sites) {
   siteList.innerHTML = "";
 
-  sites.forEach(site => {
-    const li = document.createElement("li");
+  if (sites.length === 0) {
+    emptyState.textContent = "No sites added yet.";
+    return;
+  }
 
-    const span = document.createElement("span");
-    span.textContent = site;
+  emptyState.textContent = "";
 
-    const removeBtn = document.createElement("button");
-    removeBtn.textContent = "Remove";
-    removeBtn.onclick = () => removeSite(site);
+  sites
+    .sort()
+    .forEach(site => {
+      const li = document.createElement("li");
 
-    li.appendChild(span);
-    li.appendChild(removeBtn);
-    siteList.appendChild(li);
-  });
+      const span = document.createElement("span");
+      span.textContent = site;
+
+      const removeBtn = document.createElement("button");
+      removeBtn.textContent = "Remove";
+      removeBtn.className = "remove-btn";
+      removeBtn.addEventListener("click", () => removeSite(site));
+
+      li.appendChild(span);
+      li.appendChild(removeBtn);
+      siteList.appendChild(li);
+    });
 }
 
+// Add a site
 function addSite() {
-  const newSite = siteInput.value.trim().toLowerCase();
+  let newSite = normalizeDomain(siteInput.value);
   if (!newSite) return;
 
   chrome.storage.sync.get(["enabledSites"], (result) => {
@@ -44,6 +67,7 @@ function addSite() {
   });
 }
 
+// Remove a site
 function removeSite(siteToRemove) {
   chrome.storage.sync.get(["enabledSites"], (result) => {
     const sites = result.enabledSites || [];
@@ -53,6 +77,12 @@ function removeSite(siteToRemove) {
   });
 }
 
+// Event listeners
 addButton.addEventListener("click", addSite);
 
+siteInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") addSite();
+});
+
+// Initial load
 loadSites();
